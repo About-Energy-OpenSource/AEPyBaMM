@@ -35,7 +35,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Default `voltage as a state` to `"false"` to preserve the validated PyBaMM <=26.6 formulation for interpolated-current drive cycles after PyBaMM 26.7 changed its upstream default to `"true"`. ([pybamm-team/PyBaMM#5573](https://github.com/pybamm-team/PyBaMM/pull/5573))
 - Updated `pybamm` dependency to `>=26.7,<26.8` and runtime `bpx` dependency to `==1.1.1`. PyBaMM < 26.7 and runtime BPX < 1.1.1 are no longer supported.
 - Parameter input data now conforms to the BPX v1.1 definition.
-- The scalar check on hysteresis decay rates in `_migrate_ae_hysteresis()` now tests against `numbers.Number` rather than `(int, float)`.
 
 ### Removed
 
