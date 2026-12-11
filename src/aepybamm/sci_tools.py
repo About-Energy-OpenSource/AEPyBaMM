@@ -341,7 +341,9 @@ def add_initial_concentrations(
 
     phases_neg, _ = phases_by_electrode
     hysteresis_preceding_branches = hysteresis_preceding_branches or ("", "")
-    hysteresis_preceding_branch_neg, hysteresis_preceding_branch_pos = hysteresis_preceding_branches
+    # Positive preceding branch is discarded as positive electrode blends are not currently supported;
+    # it has no effect on a single-component electrode.
+    hysteresis_preceding_branch_neg, _ = hysteresis_preceding_branches
     hysteresis_initial_branches = hysteresis_initial_branches or ("", "")
 
     hysteresis_initial_branches = tuple([
@@ -350,9 +352,6 @@ def add_initial_concentrations(
     ])
 
     hysteresis_initial_branch_neg, hysteresis_initial_branch_pos = hysteresis_initial_branches
-
-    if hysteresis_preceding_branch_pos != "":
-        raise NotImplementedError("Hysteresis preceding state functionality is only supported for negative electrode blends.")
 
     if update_bounds:
         # Evaluate new lithiation bounds and store in the pybamm.ParameterValues object
@@ -556,7 +555,7 @@ def _scale_ocv_soc_linear(ocv_soc_ref, ocv_soc_new, method):
 
         def objective(params, ocv_soc_new, ocv_soc_ref):
             """
-            Minimisation objective function for the Broyden/Fletcher/Goldfarb/Shanno (BFGS) algorithm used by scipy.minimze
+            Minimisation objective function for the Broyden/Fletcher/Goldfarb/Shanno (BFGS) algorithm used by scipy.minimize
             """
             a, b = params
             soc_converted = a * ocv_soc_ref[:, 0] + b
