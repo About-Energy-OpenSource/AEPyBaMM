@@ -5,6 +5,21 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## v0.2.4 - 2026-12-11
+
+### Fixed
+
+- `get_params(hysteresis_preceding_state="charge" | "discharge")` no longer raises `NotImplementedError` when the positive electrode uses a hysteresis model. The stale guard in `add_initial_concentrations` was removed; positive electrode blends remain rejected by `get_params`.
+
+### Added
+
+- Molicel P45B example (`examples/molicel_p45b_example.ipynb`) with its BPX parameter set (`Molicel_P45B_bpx.json`) and validation data.
+
+### Removed
+
+- Removed the About:Energy Gen1 demo cell (`AE_gen1_BPX.json`) and `base_example.ipynb` from the examples; examples now use `example_nmc_BPX.json` or `Molicel_P45B_bpx.json`.
+
+
 ## v0.2.3 - 2026-08-04
 
 ### Added
