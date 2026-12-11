@@ -5,6 +5,21 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## v0.2.4 - 2026-12-11
+
+### Fixed
+
+- `get_params(hysteresis_preceding_state="charge" | "discharge")` no longer raises `NotImplementedError` when the positive electrode uses a hysteresis model. The stale guard in `add_initial_concentrations` was removed; positive electrode blends remain rejected by `get_params`.
+
+### Added
+
+- Molicel P45B example (`examples/molicel_p45b_example.ipynb`) with its BPX parameter set (`Molicel_P45B_bpx.json`) and validation data.
+
+### Removed
+
+- Removed the About:Energy Gen1 demo cell (`AE_gen1_BPX.json`) and `base_example.ipynb` from the examples; examples now use `example_nmc_BPX.json` or `Molicel_P45B_bpx.json`.
+
+
 ## v0.2.3 - 2026-08-04
 
 ### Added
@@ -20,6 +35,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Default `voltage as a state` to `"false"` to preserve the validated PyBaMM <=26.6 formulation for interpolated-current drive cycles after PyBaMM 26.7 changed its upstream default to `"true"`. ([pybamm-team/PyBaMM#5573](https://github.com/pybamm-team/PyBaMM/pull/5573))
 - Updated `pybamm` dependency to `>=26.7,<26.8` and runtime `bpx` dependency to `==1.1.1`. PyBaMM < 26.7 and runtime BPX < 1.1.1 are no longer supported.
 - Parameter input data now conforms to the BPX v1.1 definition.
+- The scalar check on hysteresis decay rates in `_migrate_ae_hysteresis()` now tests against `numbers.Number` rather than `(int, float)`.
 
 ### Removed
 

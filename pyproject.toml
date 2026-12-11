@@ -6,7 +6,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "aepybamm"
-version = "0.2.3"
+version = "0.2.4"
 authors = [
   { name="About:Energy Limited", email="edmund@aboutenergy.co.uk" },
 ]
